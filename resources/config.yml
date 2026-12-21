@@ -1,0 +1,8 @@
+# Configure which OAuth2 scopes are exposed by XAuthPiggyFactions.
+scopes:
+  faction:
+    enabled: true
+    name: "faction"
+  power:
+    enabled: true
+    name: "faction:power"
