@@ -19,14 +19,53 @@ declare(strict_types=1);
 
 namespace ChernegaSergiy\XAuthScope\PiggyFactions;
 
-use pocketmine\plugin\PluginBase;
+use ChernegaSergiy\XAuth\Api\Scope\ScopePlugin;
+use ChernegaSergiy\XAuth\Domain\Event\FetchScopesEvent;
+use DaPigGuy\PiggyFactions\PiggyFactions;
 
-final class Main extends PluginBase {
+use function count;
 
-    protected function onEnable(): void {
-        $this->saveDefaultConfig();
-        $scopeConfig = ScopeConfig::fromConfig($this->getConfig());
+final class Main extends ScopePlugin {
 
-        $this->getServer()->getPluginManager()->registerEvents(new ScopeListener($scopeConfig), $this);
+    protected function getDefaultScopes(): array {
+        return [
+            "faction" => "faction",
+            "power" => "faction:power",
+        ];
+    }
+
+    protected function resolveScopes(FetchScopesEvent $event): void {
+        $playerManager = PiggyFactions::getInstance()->getPlayerManager();
+        $player = $event->getPlayer();
+        $factionsPlayer = $player !== null
+            ? $playerManager->getPlayer($player)
+            : $playerManager->getPlayerByName($event->getUsername());
+
+        if ($factionsPlayer === null) {
+            return;
+        }
+
+        if ($this->scopes->isRequested($event, "faction")) {
+            $faction = $factionsPlayer->getFaction();
+            if ($faction !== null) {
+                $this->scopes->set($event, "faction", [
+                    "id" => $faction->getId(),
+                    "name" => $faction->getName(),
+                    "description" => $faction->getDescription(),
+                    "role" => $factionsPlayer->getRole(),
+                    "power" => $faction->getPower(),
+                    "max_power" => $faction->getMaxPower(),
+                    "member_count" => count($faction->getMembers()),
+                    "online_member_count" => count($faction->getOnlineMembers()),
+                ]);
+            }
+        }
+
+        if ($this->scopes->isRequested($event, "power")) {
+            $this->scopes->set($event, "power", [
+                "power" => $factionsPlayer->getPower(),
+                "max_power" => $factionsPlayer->getMaxPower(),
+            ]);
+        }
     }
 }
