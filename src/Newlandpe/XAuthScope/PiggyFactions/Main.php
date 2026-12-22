@@ -25,10 +25,10 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\XAuthScope\PiggyFactions;
+namespace Newlandpe\XAuthScope\PiggyFactions;
 
-use ChernegaSergiy\XAuth\Presentation\Scope\ScopePlugin;
-use ChernegaSergiy\XAuth\Domain\Event\FetchScopesEvent;
+use Newlandpe\XAuth\Presentation\Scope\ScopePlugin;
+use Newlandpe\XAuth\Domain\Event\FetchScopesEvent;
 use DaPigGuy\PiggyFactions\PiggyFactions;
 
 use function count;

@@ -1,8 +1,8 @@
 name: XAuthPiggyFactions
 version: 1.0.0
-main: ChernegaSergiy\XAuthScope\PiggyFactions\Main
+main: Newlandpe\XAuthScope\PiggyFactions\Main
 api: 5.0.0
 author: ChernegaSergiy
 description: "XAuth Plugin Scope Provider bridge for PiggyFactions."
-website: https://github.com/xauth-ecosystem/xauth-scope-piggyfactions
+website: https://github.com/newlandpe/xauth-scope-piggyfactions
 depend: ["XAuth", "PiggyFactions"]
