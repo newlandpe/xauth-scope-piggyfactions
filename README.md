@@ -36,6 +36,8 @@ scopes:
 
 ## Installation
 
+Install the PiggyFactions scope extension on your server by following these steps:
+
 1. Ensure `XAuth` and `PiggyFactions` are installed on your server.
 2. Place `XAuthPiggyFactions.phar` into your `plugins/` directory.
 3. Restart the server and adjust `plugin_data/XAuthPiggyFactions/config.yml` if needed.
